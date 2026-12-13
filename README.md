@@ -4,7 +4,7 @@ Global Shortcuts for macOS written in Swift.
 
 ## Requirements
 
-- Development with Xcode 16.0+
+- Development with Xcode 27.2+
 - Written in Swift 6.0
 - Compatible with macOS 13.5+
 
@@ -12,11 +12,11 @@ Global Shortcuts for macOS written in Swift.
 
 This library does not collect or track user information, so it does not include a PrivacyInfo.xcprivacy file.
 
-## Demo
+## Example
 
-Demo App is in this Project.
+Example app is in this repositiory.
 
-<img src="Materials/demo_app_swiftui.png" alt="demo_swiftui" height="168px" />
+<img width="332" height="168" alt="example" src="https://github.com/user-attachments/assets/e0530a31-2f69-4bc3-bf77-a7fb9aa9147e" />
 
 ## Usage
 
