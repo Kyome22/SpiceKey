@@ -198,7 +198,11 @@ final class SpiceKeyManager: Sendable {
         }
         protectedTimerTask.withLock { task in
             task = Task {
-                try? await Task.sleep(for: .seconds(spiceKey.interval))
+                do {
+                    try await Task.sleep(for: .seconds(spiceKey.interval))
+                } catch {
+                    return
+                }
                 protectedInvoked.withLock { $0 = true }
                 protectedSpiceKeys.withLock { $0[spiceKey.id]?.invoked = true }
                 await spiceKey.modifierKeysLongPressHandler?()
@@ -216,7 +220,7 @@ final class SpiceKeyManager: Sendable {
         }
     }
     
-    private func modFlagHandleEvent(_ event: NSEvent) {
+    func modFlagHandleEvent(_ event: NSEvent) {
         protectedTimerTask.withLock { task in
             task?.cancel()
             task = nil
