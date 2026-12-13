@@ -15,7 +15,7 @@ final class SpiceKeyTests: XCTestCase {
     }
 
     func testLongPress() throws {
-        let spiceKey = try XCTUnwrap(SpiceKey(ModifierFlags.ctrlOptCmd, 0.5))
+        let spiceKey = try XCTUnwrap(SpiceKey(ModifierFlags.ctrlOptCmd, interval: 0.5))
         XCTAssertNil(spiceKey.keyCombination)
         XCTAssertNotNil(spiceKey.modifierFlags)
     }
