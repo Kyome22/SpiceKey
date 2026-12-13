@@ -8,7 +8,7 @@
 
 import AppKit
 
-protocol RawSpiceKeyFieldDelegate: NSTextFieldDelegate {
+protocol RawSpiceKeyFieldDelegate: AnyObject {
     @MainActor func didRegisterSpiceKey(_ field: RawSpiceKeyField, _ key: Key, _ flags: ModifierFlags)
     @MainActor func didDelete(_ field: RawSpiceKeyField)
 }
