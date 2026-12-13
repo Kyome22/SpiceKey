@@ -6,7 +6,7 @@ Global Shortcuts for macOS written in Swift.
 
 - Development with Xcode 27.2+
 - Written in Swift 6.0
-- Compatible with macOS 13.5+
+- Compatible with macOS 13.0+
 
 ## Privacy Manifest
 
