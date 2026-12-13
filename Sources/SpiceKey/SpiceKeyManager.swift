@@ -37,15 +37,16 @@ final class SpiceKeyManager: Sendable {
         let hotKeyHandleNegotiator: EventHandlerUPP = { _, event, _ in
             SpiceKeyManager.shared.hotKeyHandleEvent(event)
         }
-        var hotKeyEventHandler = protectedHotKeyEventHandler.withLockUnchecked(\.self)
-        InstallEventHandler(
-            GetEventDispatcherTarget(),
-            hotKeyHandleNegotiator,
-            hotKeySpecs.count,
-            hotKeySpecs,
-            nil,
-            &hotKeyEventHandler
-        )
+        protectedHotKeyEventHandler.withLockUnchecked { hotKeyEventHandler in
+            _ = InstallEventHandler(
+                GetEventDispatcherTarget(),
+                hotKeyHandleNegotiator,
+                hotKeySpecs.count,
+                hotKeySpecs,
+                nil,
+                &hotKeyEventHandler
+            )
+        }
         protectedMonitors.withLockUnchecked { monitors in
             monitors.append(NSEvent.addLocalMonitorForEvents(matching: .flagsChanged, handler: { [weak self] (event) -> NSEvent? in
                 self?.modFlagHandleEvent(event)
